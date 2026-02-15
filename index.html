@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R Programming – Unit 2 | Government Arts College</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#1f3c88;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:6px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.options label{
+    display:block;
+    margin-bottom:6px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+.correct{
+    color:green;
+}
+
+.wrong{
+    color:red;
+}
+
+@media(max-width:768px){
+    .container{
+        padding:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Government Arts College, Coimbatore</h2>
+<h3>R Programming – Unit 2 MCQ Examination</h3>
+<p>Total Questions: 50</p>
+</header>
+
+<div class="container" id="quiz"></div>
+
+<script>
+
+const questions = [
+{q:"Which statement executes code only if condition is TRUE?",options:["switch","while","if","for"],answer:"if",reason:"The if statement runs only when the condition evaluates TRUE."},
+{q:"Which loop is best when iteration count is known?",options:["repeat","while","if","for"],answer:"for",reason:"for loop is ideal when number of iterations is predetermined."},
+{q:"Which operator returns TRUE if at least one condition is TRUE?",options:["&&","&","||","!="],answer:"||",reason:"|| returns TRUE if at least one condition is TRUE."},
+{q:"Which operator requires both conditions TRUE?",options:["||","==","&&","!="],answer:"&&",reason:"&& returns TRUE only if both conditions are TRUE."},
+{q:"Vectorized conditional function in R is:",options:["if","switch","ifelse","repeat"],answer:"ifelse",reason:"ifelse() works element-wise on vectors."},
+{q:"Which function creates vector?",options:["array()","matrix()","c()","list()"],answer:"c()",reason:"c() combines values into a vector."},
+{q:"Indexing in R starts from?",options:["0","1","-1","2"],answer:"1",reason:"R uses 1-based indexing."},
+{q:"Which function reads CSV?",options:["read.csv()","load()","scan()","write.csv()"],answer:"read.csv()",reason:"read.csv() imports CSV files."},
+{q:"Which function writes CSV?",options:["read.csv()","write.csv()","save()","scan()"],answer:"write.csv()",reason:"write.csv() exports data to CSV."},
+{q:"Which function creates matrix?",options:["matrix()","array()","data.frame()","cbind()"],answer:"matrix()",reason:"matrix() constructs a matrix object."},
+{q:"Which function creates data frame?",options:["list()","data.frame()","matrix()","vector()"],answer:"data.frame()",reason:"data.frame() creates tabular data structure."},
+{q:"Which function checks missing values?",options:["is.na()","na.omit()","remove.na()","delete.na()"],answer:"is.na()",reason:"is.na() identifies missing values."},
+{q:"Which function removes NA?",options:["is.na()","na.omit()","delete()","drop()"],answer:"na.omit()",reason:"na.omit() removes rows with NA."},
+{q:"Which function finds mean?",options:["sum()","median()","mean()","avg()"],answer:"mean()",reason:"mean() calculates arithmetic mean."},
+{q:"Which function finds median?",options:["median()","mean()","sum()","range()"],answer:"median()",reason:"median() returns middle value."},
+{q:"Which function finds maximum?",options:["max()","min()","mean()","length()"],answer:"max()",reason:"max() returns highest value."},
+{q:"Which function finds minimum?",options:["max()","min()","mean()","sum()"],answer:"min()",reason:"min() returns lowest value."},
+{q:"Which function sorts values?",options:["order()","arrange()","sort()","rank()"],answer:"sort()",reason:"sort() arranges values in order."},
+{q:"Which symbol is used for comments?",options:["//","#","--","/*"],answer:"#",reason:"# is used for comments in R."},
+{q:"Which loop runs while condition TRUE?",options:["for","while","repeat","switch"],answer:"while",reason:"while runs as long as condition TRUE."},
+{q:"repeat loop stops using:",options:["next","break","return","stop"],answer:"break",reason:"repeat loop requires break to terminate."},
+{q:"break statement does:",options:["Skip iteration","Exit loop","Restart loop","End function"],answer:"Exit loop",reason:"break immediately exits loop."},
+{q:"next statement does:",options:["Exit loop","Skip iteration","Stop program","Return value"],answer:"Skip iteration",reason:"next skips current iteration."},
+{q:"Which function loads package?",options:["install.packages()","library()","load()","requirePackage()"],answer:"library()",reason:"library() loads installed package."},
+{q:"Which function installs package?",options:["library()","install.packages()","require()","load()"],answer:"install.packages()",reason:"install.packages() installs new packages."},
+{q:"Which function shows first rows?",options:["tail()","head()","view()","print()"],answer:"head()",reason:"head() shows first rows."},
+{q:"Which function shows last rows?",options:["tail()","head()","view()","summary()"],answer:"tail()",reason:"tail() shows last rows."},
+{q:"Which operator checks equality?",options:["=","==","!=","<="],answer:"==",reason:"== compares equality."},
+{q:"Which operator means AND?",options:["||","&","&&","|"],answer:"&&",reason:"&& performs logical AND."},
+{q:"Which operator means OR?",options:["&&","&","||","!="],answer:"||",reason:"|| performs logical OR."},
+{q:"Which function checks class?",options:["class()","type()","typeof()","mode()"],answer:"class()",reason:"class() returns object class."},
+{q:"Which function counts elements?",options:["length()","count()","size()","dim()"],answer:"length()",reason:"length() returns number of elements."},
+{q:"Which function creates sequence?",options:["rep()","seq()","range()","order()"],answer:"seq()",reason:"seq() generates sequence."},
+{q:"Which function repeats values?",options:["seq()","rep()","repeat()","loop()"],answer:"rep()",reason:"rep() repeats values."},
+{q:"Which function merges datasets?",options:["combine()","merge()","join()","append()"],answer:"merge()",reason:"merge() joins datasets by common column."},
+{q:"Which package is used for data manipulation?",options:["ggplot2","dplyr","caret","tidyr"],answer:"dplyr",reason:"dplyr is widely used for data manipulation."},
+{q:"Which function groups data?",options:["group_by()","filter()","arrange()","mutate()"],answer:"group_by()",reason:"group_by() groups data."},
+{q:"Which function computes summary stats?",options:["filter()","summarise()","arrange()","mutate()"],answer:"summarise()",reason:"summarise() calculates aggregate statistics."},
+{q:"Which function adds new column?",options:["select()","mutate()","filter()","arrange()"],answer:"mutate()",reason:"mutate() creates new columns."},
+{q:"Which function selects columns?",options:["select()","filter()","mutate()","group_by()"],answer:"select()",reason:"select() extracts columns."},
+{q:"Which function filters rows?",options:["select()","filter()","arrange()","mutate()"],answer:"filter()",reason:"filter() selects rows based on condition."},
+{q:"Which function arranges rows?",options:["filter()","arrange()","select()","group_by()"],answer:"arrange()",reason:"arrange() sorts rows."},
+{q:"Which function returns unique values?",options:["unique()","distinct()","table()","count()"],answer:"unique()",reason:"unique() removes duplicates."},
+{q:"Which function creates frequency table?",options:["summary()","count()","table()","unique()"],answer:"table()",reason:"table() creates frequency table."},
+{q:"Which function converts to numeric?",options:["as.character()","as.numeric()","as.logical()","numeric()"],answer:"as.numeric()",reason:"as.numeric() converts to numeric."},
+{q:"Which function converts to character?",options:["as.numeric()","as.character()","char()","convert()"],answer:"as.character()",reason:"as.character() converts to character."},
+{q:"Which function checks data frame?",options:["is.data.frame()","is.vector()","class()","typeof()"],answer:"is.data.frame()",reason:"is.data.frame() checks data frame."},
+{q:"Which function returns working directory?",options:["setwd()","getwd()","dir()","pwd()"],answer:"getwd()",reason:"getwd() returns current working directory."},
+{q:"Which function changes working directory?",options:["getwd()","setwd()","dir()","path()"],answer:"setwd()",reason:"setwd() changes working directory."},
+{q:"Which function shows structure of object?",options:["str()","class()","typeof()","summary()"],answer:"str()",reason:"str() displays internal structure of R object."}
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="card";
+
+    div.innerHTML=`
+        <h4>Q${index+1}. ${item.q}</h4>
+        ${item.options.map(opt=>`
+            <label>
+            <input type="radio" name="q${index}" value="${opt}">
+            ${opt}
+            </label>
+        `).join("")}
+        <div class="result" id="result${index}"></div>
+    `;
+
+    quiz.appendChild(div);
+
+    div.querySelectorAll(`input[name=q${index}]`).forEach(radio=>{
+        radio.addEventListener("change",function(){
+            const result=document.getElementById(`result${index}`);
+            if(this.value===item.answer){
+                result.innerHTML=`<span class="correct">Correct</span><br>${item.reason}`;
+            }else{
+                result.innerHTML=`<span class="wrong">Wrong</span><br>Correct Answer: ${item.answer}<br>${item.reason}`;
+            }
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>
